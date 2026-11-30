@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="description" content="Salshi Library — your beautifully organized personal PDF library." />
+  <title>Salshi Library — Read something wonderful</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Salshi Library Home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7.5c4-2 8-1.5 11 1.2 3-2.7 7-3.2 11-1.2v17c-4-2-8-1.5-11 1.2-3-2.7-7-3.2-11-1.2z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M16 9v17" stroke="currentColor" stroke-width="2.3"/></svg></span><span>Salshi <b>Library</b><small>YOUR DIGITAL BOOKSHELF</small></span></a>
+      <div class="side-label">MENU</div>
+      <nav class="side-nav" aria-label="Library navigation">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">◫</span> Discover <span class="nav-end">⌘</span></button>
+        <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span> Recently added</button>
+        <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span> Favorites</button>
+      </nav>
+      <div class="side-label categories-label">YOUR SHELVES</div>
+      <div class="category-nav" id="sidebarCategories"><button class="category-nav-item" data-category="All books"><span class="category-dot" style="background:#a89bff"></span> All books <span id="sidebarCount">0</span></button></div>
+      <div class="sidebar-bottom"><div class="sidebar-tip"><span class="tip-icon">✦</span><strong>A library that grows with you.</strong><p>Just upload a PDF to GitHub. We'll take care of the shelf.</p></div><div class="sidebar-footer">MADE FOR CURIOUS MINDS <span>✳</span></div></div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar"><div class="topbar-left"><button class="mobile-menu icon-button" id="menuToggle" aria-label="Open navigation">☰</button><div class="breadcrumb">My workspace <span>/</span> <strong>Library</strong></div></div><div class="topbar-actions"><div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Search books, topics..." autocomplete="off" aria-label="Search books"/><kbd>/</kbd></div><button class="avatar" aria-label="Salshi Library">S</button></div></header>
+      <main class="main-content" id="mainContent">
+        <div class="section-intro"><div><div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL READING SPACE</div><h1>Explore your <em>next chapter.</em></h1><p>All your knowledge, stories, and inspiration. Beautifully in one place.</p></div><div class="library-state"><span class="live-dot"></span><span id="syncState">Library ready</span></div></div>
+        <section class="hero" aria-label="Welcome to Salshi Library"><div class="hero-copy"><div class="hero-pill"><span>✦</span> WELCOME TO YOUR LIBRARY</div><h2>Every great idea<br/>starts with a <em>page.</em></h2><p>Build a collection worth coming back to. Your books, your space, your possibilities.</p><button class="hero-cta" id="exploreBtn">Explore collection <span>↗</span></button></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-glow"></div><div class="art-book art-book-back"><span>IMAGINE</span><b>THE<br/>FUTURE</b><i>✧</i></div><div class="art-book art-book-front"><span>THE ART OF</span><b>STORY<br/>TELLING</b><div class="book-decoration">✳</div><small>SALSHI EDITION</small></div><div class="floating-star star-one">✳</div><div class="floating-star star-two">✦</div></div></section>
+        <section class="stats-row" aria-label="Collection statistics"><div class="stat"><span class="stat-icon lilac">▤</span><span><strong id="bookCount">0</strong><small>Total books</small></span></div><div class="stat-separator"></div><div class="stat"><span class="stat-icon peach">◇</span><span><strong id="categoryCount">0</strong><small>Categories</small></span></div><div class="stat-separator"></div><div class="stat"><span class="stat-icon mint">♡</span><span><strong id="favoriteCount">0</strong><small>Favorites</small></span></div><div class="stats-note">YOUR KNOWLEDGE, ORGANIZED <span>↗</span></div></section>
+        <section class="library-section" id="collection"><div class="library-heading"><div><div class="eyebrow small">CURATED FOR YOUR CURIOSITY</div><h2 id="sectionTitle">Your bookshelf <span id="totalChip" class="count-chip">0</span></h2></div><div class="view-controls"><label class="sort-label" for="sortSelect">Sort by</label><select id="sortSelect" aria-label="Sort books"><option value="recent">Newest first</option><option value="title">Title A–Z</option><option value="category">Category</option></select><div class="view-toggle" aria-label="Display mode"><button id="gridBtn" class="selected" aria-label="Grid view" title="Grid view">▦</button><button id="listBtn" aria-label="List view" title="List view">☷</button></div></div></div><div class="chip-row" id="chips" aria-label="Filter by category"><button class="chip active" data-category="All books">All books</button></div><div class="preview-banner" id="previewBanner" hidden><span>✧</span><div><b>Design preview</b> — these sample covers show how your library will look. Upload PDFs to replace them with your own books.</div></div><div class="book-grid" id="bookGrid" aria-live="polite"></div><div class="empty" id="emptyState" hidden><div class="empty-symbol">⌕</div><h3 id="emptyTitle">No books found</h3><p id="emptyDescription">Try a different search or choose another category.</p><button id="resetFilters" class="reset-button">Show all books</button></div></section>
+        <footer class="footer"><span>© <span id="year"></span> Salshi Library. Made for the love of reading.</span><span>READ · LEARN · GROW <span class="footer-star">✦</span></span></footer>
+      </main>
+    </div>
+  </div>
+  <div class="mobile-scrim" id="scrim" hidden></div>
+  <div class="reader-overlay" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle"><div class="reader-panel"><div class="reader-toolbar"><div class="reader-title-wrap"><button class="reader-back" id="closeReader" aria-label="Close reader">←</button><div><strong id="readerTitle">Book title</strong><small id="readerMeta">PDF document</small></div></div><div class="reader-actions"><a id="downloadLink" href="#" download class="reader-download">Download PDF ↧</a><a id="openLink" href="#" target="_blank" rel="noopener" class="reader-open">Open in new tab ↗</a></div></div><iframe id="pdfFrame" title="PDF book reader"></iframe></div></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
