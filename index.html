@@ -1,7 +1,102 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Salshi Bubble Shooter</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
-<body><main><header><strong><i>▰</i> SALSHI ARCADE</strong><nav><button id="sound">Sound on</button><button id="pause">Pause</button></nav></header>
-<div class="layout"><aside><small>SURVIVAL MODE</small><h1>Salshi <br>Bubble <br><em>Shooter</em></h1><p>Keep the stack above the red line. New rows keep coming, even after a full clear.</p><hr><p>Match three of one color. Bank shots off the walls or swap your next bubble.</p><p>← → Aim · Space Shoot · X Swap</p></aside>
-<section class="cabinet"><div class="hud"><div><small>LEVEL</small><b id="level">01</b></div><div><small>SCORE</small><b id="score">0</b></div><div><small>PERSONAL BEST</small><b id="best">0</b></div></div>
-<div class="frame"><canvas width="342" height="462" tabindex="0" aria-label="Aim and release to shoot. Keep bubbles above the red line."></canvas><div id="overlay"><section id="panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></section></div></div>
-<footer><span id="status" aria-live="polite">Aim and release</span><button id="swap">Swap · X</button></footer></section></div></main><script src="./game.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d1b"><meta name="description" content="Discover and read real PDF books at Salshi Library.">
+<title>Salshi Library | Your Digital Bookshelf</title>
+<link rel="icon" href="./favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#090d1b;--panel:#141b31;--edge:#28334c;--txt:#f4f6ff;--muted:#a0aec9;--accent:#baa5ff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#292657 0%,transparent 50%),var(--bg);color:var(--txt);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1450px;margin:auto;padding:0 28px}.top{position:sticky;top:0;z-index:10;background:#0b1022ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--edge)}.top .shell{height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:21px;letter-spacing:-.6px;font-weight:850;white-space:nowrap}.brand b{color:var(--accent)}.right{display:flex;align-items:center;gap:12px;color:var(--muted)}.status{font-size:12px;background:#1b2540;border:1px solid #2c3c5f;border-radius:30px;padding:5px 12px}.layout{display:grid;grid-template-columns:228px minmax(0,1fr);gap:35px;padding-top:35px}.side{align-self:start;position:sticky;top:112px}.side h2{font-size:11px;letter-spacing:2px;color:#8696bc;margin:18px 10px}.nav{display:block;width:100%;background:none;border:0;color:#afbdd7;text-align:left;border-radius:12px;padding:13px 16px}.nav.active,.nav:hover{color:white;background:#222747}.side-note{border:1px solid var(--edge);background:#151d33;border-radius:18px;padding:18px;margin-top:35px;font-size:13px;color:var(--muted)}.side-note strong{color:white}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#292953,#24254e 44%,#151f3c);border:1px solid #34365c;border-radius:24px;padding:42px 42px 45px;display:grid;grid-template-columns:1fr 180px;align-items:center;min-height:245px}.eyebrow{letter-spacing:2px;color:#c1b6ff;font-size:11px;font-weight:800}.hero h1{font-size:clamp(29px,4vw,49px);line-height:1.15;letter-spacing:-1.7px;margin:12px 0 10px}.hero p{max-width:560px;color:#c7c9e3;margin:0}.hero-art{font-size:110px;text-align:center;filter:drop-shadow(0 22px 18px #080b2070)}.stats{display:flex;gap:14px;margin:22px 0 34px;flex-wrap:wrap}.stat{border:1px solid var(--edge);background:#151b2c;border-radius:15px;padding:15px 20px;min-width:150px}.stat strong{font-size:24px;display:block}.stat small{color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:13px;align-items:center;justify-content:space-between;margin-bottom:24px}.toolbar h2{font-size:24px;margin:0;letter-spacing:-.6px}.tools{display:flex;gap:10px;flex-wrap:wrap}.search,select{color:white;background:#171e32;border:1px solid #33405c;border-radius:12px;padding:12px 15px;outline:none}.search{width:min(330px,70vw)}.search:focus{border-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:22px;padding-bottom:85px}.book{background:#141b30;border:1px solid #29344e;border-radius:17px;overflow:hidden;transition:transform .15s,border-color .15s}.book:hover{transform:translateY(-3px);border-color:#8f83ca}.cover{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#302957,#1c2942);position:relative;overflow:hidden;cursor:pointer;border:0;width:100%;padding:0;color:white}.cover canvas{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.cover .fallback{padding:24px;text-align:center;font-weight:750;font-size:19px;line-height:1.3;overflow-wrap:anywhere}.cover .fallback small{display:block;font-size:12px;font-weight:500;color:#d7cfff;margin-top:14px}.book-body{padding:15px}.tag{font-size:10px;letter-spacing:1.1px;color:#c7b8ff;font-weight:700;text-transform:uppercase}.book h3{font-size:16px;line-height:1.4;margin:6px 0;overflow-wrap:anywhere;min-height:44px}.metadata{font-size:12px;color:var(--muted);margin:0;min-height:20px}.actions{display:flex;gap:8px;margin-top:15px}.btn{border:1px solid #514c80;border-radius:10px;background:#7866bd;color:white;font-weight:700;padding:9px 12px;flex:1;text-align:center}.btn.secondary{background:#222a43;color:#dedbf3;border-color:#394360;flex:0 0 auto}.empty{border:1px dashed #415073;background:#11182c;padding:55px 22px;text-align:center;border-radius:20px;color:var(--muted)}.empty h3{color:white}.foot{padding:25px 0;border-top:1px solid var(--edge);color:var(--muted);font-size:13px;text-align:center}.modal{position:fixed;inset:0;z-index:30;background:#050814ed;display:none;flex-direction:column}.modal.open{display:flex}.modal-head{display:flex;align-items:center;gap:15px;padding:12px 18px;background:#161d32}.modal-head strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.modal-head button,.modal-head a{border:1px solid #4a5674;background:#26304b;border-radius:10px;color:white;padding:8px 12px}.modal iframe{flex:1;width:100%;border:0;background:#fff}.loading{padding:40px;text-align:center;color:var(--muted)}@media(max-width:840px){.layout{grid-template-columns:1fr;padding-top:20px}.side{position:static;display:flex;align-items:center;gap:8px;overflow:auto}.side h2,.side-note{display:none}.nav{white-space:nowrap;width:auto}.hero{padding:28px;grid-template-columns:1fr 74px}.hero-art{font-size:61px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.shell{padding:0 16px}}@media(max-width:500px){.hero{grid-template-columns:1fr}.hero-art{display:none}.right .status{display:none}.stats{gap:8px}.stat{flex:1;min-width:100px;padding:10px}.toolbar h2{width:100%}.tools{width:100%}.search{flex:1;width:100px}.book-body{padding:12px}.book h3{font-size:14px}.actions{gap:5px}.btn{padding:8px}.top .shell{height:64px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><a class="brand" href="./">📚 Salshi <b>Library</b></a><div class="right"><span class="status" id="sync">Connecting to bookshelf…</span><span>Read • Learn • Grow</span></div></div></header>
+<div class="shell layout"><aside class="side"><h2>EXPLORE</h2><button class="nav active" data-view="all">▦ &nbsp; All Books</button><button class="nav" data-view="recent">◷ &nbsp; Recently Added</button><button class="nav" data-view="favorites">♡ &nbsp; Favorites</button><div class="side-note"><strong>Your library, automatically.</strong><p>Add any PDF inside the <code>books/</code> folder on GitHub. Your bookshelf detects it without editing code.</p></div></aside>
+<main><section class="hero"><div><span class="eyebrow">WELCOME TO YOUR DIGITAL LIBRARY</span><h1>Every book opens<br>a new world.</h1><p>Explore your collection, read PDFs in your browser, and take your favorite books anywhere.</p></div><div class="hero-art" aria-hidden="true">📖</div></section>
+<div class="stats"><div class="stat"><strong id="booksCount">–</strong><small>Real PDF Books</small></div><div class="stat"><strong id="categoryCount">–</strong><small>Categories</small></div><div class="stat"><strong id="favoriteCount">0</strong><small>Favorites</small></div></div>
+<div class="toolbar"><h2 id="heading">Your bookshelf</h2><div class="tools"><input class="search" id="search" type="search" placeholder="Search your real books…" aria-label="Search books"><select id="category" aria-label="Category"><option value="">All categories</option></select><select id="sort" aria-label="Sort books"><option value="name">Title A–Z</option><option value="recent">Recently added</option></select></div></div>
+<div id="loading" class="loading">Finding your PDF books…</div><div id="grid" class="grid" aria-live="polite"></div><div id="empty" class="empty" hidden><h3 id="emptyTitle">No books found</h3><p id="emptyText">Upload PDFs to the books folder in your GitHub repository.</p></div>
+</main></div><footer class="foot">© <span id="year"></span> Salshi Library · Powered by real books, never fake listings.</footer>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="PDF reader"><div class="modal-head"><strong id="readerTitle"></strong><a id="download" download>↓ Download PDF</a><button id="close">✕ Close</button></div><iframe id="reader" title="PDF reader"></iframe></div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const OWNER="salmantahirr",REPO="Salshi-Library";
+const root=new URL("./",location.href);
+const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/git/trees/main?recursive=1";
+const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const titleFromName=s=>decodeURIComponent(s.replace(/\.pdf$/i,"")).replace(/[-_]+/g," ").replace(/\s+/g," ").trim();
+const state={books:[],view:"all",search:"",category:"",sort:"name",pdfjs:null};
+let favorites;try{favorites=new Set(JSON.parse(localStorage.getItem("salshi-favorites")||"[]"))}catch{favorites=new Set()}
+function urlFor(path){return new URL(path.split("/").map(encodeURIComponent).join("/"),root).href}
+function render(){
+const all=state.books;
+$("booksCount").textContent=all.length;
+$("categoryCount").textContent=new Set(all.map(b=>b.category)).size;
+$("favoriteCount").textContent=all.filter(b=>favorites.has(b.path)).length;
+$("heading").textContent=state.view==="favorites"?"Favorite books":state.view==="recent"?"Recently added":"Your bookshelf";
+document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===state.view));
+let chosen=all.filter(b=>(state.view!=="favorites"||favorites.has(b.path))&&(!state.category||b.category===state.category)&&(!state.search||[b.title,b.author,b.path].join(" ").toLowerCase().includes(state.search)));
+if(state.view==="recent"||state.sort==="recent")chosen.sort((a,b)=>b.path.localeCompare(a.path));else chosen.sort((a,b)=>a.title.localeCompare(b.title));
+$("grid").innerHTML=chosen.map(b=>'<article class="book"><button class="cover" data-read="'+safe(b.path)+'" aria-label="Read '+safe(b.title)+'"><div class="fallback">'+safe(b.title)+'<small>PDF BOOK</small></div></button><div class="book-body"><span class="tag">'+safe(b.category)+'</span><h3>'+safe(b.title)+'</h3><p class="metadata" data-meta="'+safe(b.path)+'">'+safe(b.size)+'</p><div class="actions"><button class="btn" data-read="'+safe(b.path)+'">Read book</button><button class="btn secondary" data-fav="'+safe(b.path)+'" aria-label="Toggle favorite">'+(favorites.has(b.path)?"♥":"♡")+'</button></div></div></article>').join("");
+$("empty").hidden=chosen.length>0;
+$("emptyTitle").textContent=all.length?"No matching books":"Your bookshelf is waiting";
+$("emptyText").textContent=all.length?"Try a different search or category.":"Upload a PDF into the books/ folder on GitHub. No fake samples are displayed.";
+loadVisibleCovers();
+}
+function setCategories(){let old=state.category;$("category").innerHTML='<option value="">All categories</option>'+[...new Set(state.books.map(b=>b.category))].sort().map(c=>'<option value="'+safe(c)+'">'+safe(c)+'</option>').join("");$("category").value=old}
+async function start(){
+$("year").textContent=new Date().getFullYear();
+try{
+let r=await fetch(API,{cache:"no-store",headers:{Accept:"application/vnd.github+json"}});
+if(!r.ok)throw Error("GitHub API returned "+r.status);
+let d=await r.json();
+if(d.truncated)throw Error("The repository tree is too large");
+state.books=(d.tree||[]).filter(f=>f.type==="blob"&&/^books\/.+\.pdf$/i.test(f.path)).map(f=>{let p=f.path.split("/");return{path:f.path,title:titleFromName(p.pop()),category:p.length>1?p[1].replace(/[-_]+/g," "):"General",size:(f.size/1048576).toFixed(1)+" MB",author:"",pages:0}});
+$("sync").textContent=state.books.length+" PDFs synced from GitHub";
+}catch(err){$("sync").textContent="GitHub sync unavailable";$("loading").textContent="Unable to read GitHub books: "+err.message+". Refresh to retry.";return}
+$("loading").hidden=true;setCategories();render();
+}
+let loadingCovers=new Set(),finished=new Set(),pdfModule;
+async function loadPDFJS(){if(!pdfModule){pdfModule=import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs").then(m=>{m.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";return m})}return pdfModule}
+async function coverFor(book){
+if(loadingCovers.has(book.path)||finished.has(book.path))return;
+let element=[...document.querySelectorAll(".cover")].find(e=>e.dataset.read===book.path);
+if(!element)return;
+loadingCovers.add(book.path);
+try{
+let pdfjs=await loadPDFJS(),doc=await pdfjs.getDocument({url:urlFor(book.path)}).promise;
+let meta=await doc.getMetadata().catch(()=>null);
+let raw=meta?.info||{};
+if(raw.Title&&raw.Title.trim()&&!/^(untitled|microsoft word)$/i.test(raw.Title.trim()))book.title=raw.Title.trim().slice(0,130);
+if(raw.Author&&raw.Author.trim())book.author=raw.Author.trim().slice(0,100);
+book.pages=doc.numPages;
+let page=await doc.getPage(1),v=page.getViewport({scale:1});let scale=Math.min(1.8,500/v.width),vp=page.getViewport({scale});
+let canvas=document.createElement("canvas");canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
+let target=[...document.querySelectorAll(".cover")].find(e=>e.dataset.read===book.path);
+if(target){target.querySelector(".fallback")?.remove();target.append(canvas);target.setAttribute("title",book.title)}
+let metaEl=[...document.querySelectorAll("[data-meta]")].find(e=>e.dataset.meta===book.path);
+if(metaEl)metaEl.textContent=[book.author,book.pages+" pages",book.size].filter(Boolean).join(" · ");
+let h=target?.closest(".book")?.querySelector("h3");if(h)h.textContent=book.title;
+await doc.destroy();finished.add(book.path);
+}catch(e){console.warn("PDF cover unavailable for",book.path,e)}
+finally{loadingCovers.delete(book.path)}
+}
+function loadVisibleCovers(){
+if(window.coverObserver)window.coverObserver.disconnect();
+window.coverObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){let b=state.books.find(b=>b.path===e.target.dataset.read);if(b)coverFor(b);window.coverObserver.unobserve(e.target)}})},{rootMargin:"350px"});
+document.querySelectorAll(".cover").forEach(el=>window.coverObserver.observe(el))
+}
+document.addEventListener("click",e=>{
+let r=e.target.closest("[data-read]");if(r){let b=state.books.find(x=>x.path===r.dataset.read);if(!b)return;$("readerTitle").textContent=b.title;$("reader").src=urlFor(b.path)+"#toolbar=1";$("download").href=urlFor(b.path);$("modal").classList.add("open");document.body.style.overflow="hidden";return}
+let f=e.target.closest("[data-fav]");if(f){favorites.has(f.dataset.fav)?favorites.delete(f.dataset.fav):favorites.add(f.dataset.fav);try{localStorage.setItem("salshi-favorites",JSON.stringify([...favorites]))}catch{}render();return}
+let n=e.target.closest("[data-view]");if(n){state.view=n.dataset.view;render()}
+});
+function close(){$("modal").classList.remove("open");$("reader").src="about:blank";document.body.style.overflow=""}
+$("close").onclick=close;document.onkeydown=e=>{if(e.key==="Escape")close()};
+$("search").oninput=e=>{state.search=e.target.value.toLowerCase().trim();render()};
+$("category").onchange=e=>{state.category=e.target.value;render()};
+$("sort").onchange=e=>{state.sort=e.target.value;render()};
+start();
+</script>
+</body></html>
